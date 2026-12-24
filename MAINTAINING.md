@@ -1,16 +1,17 @@
-# GitHub profile chart
+# GitHub profile page
 
-This repository is a GitHub profile page. `chart/build.py` reads the owner's public repositories, draws them as a sea
-chart, and writes `assets/*.svg` and the marked block in `README.md`. A GitHub Actions workflow runs it every hour and
-commits only when something changed.
+This repository is a GitHub profile page. `chart/build.py` reads the owner's public repositories, draws a wide banner
+and a tile for each project, and writes `assets/*.svg` and the marked block in `README.md`. A GitHub Actions workflow
+runs it every hour and commits only when something changed.
 
 ## Where to change things
 
-- `profile.json`: name, headline, timezone, links, pinned cards, and per-repository `title`, `summary`, `language`, `role`
-  (`own`, `team`, `fork`) or `hide: true`. Most requests need only this file.
+- `profile.json`: name, headline, timezone, links, up to three `pinned` (featured) projects, and per-repository `title`,
+  `summary`, `language`, `role` (`own`, `team`, `fork`) or `hide: true`. Most requests need only this file.
 - `commit_names` in `profile.json`: git author names to count when GitHub can't link a commit to the account, for
   example after a mistyped email.
-- `chart/draw.py`: the look. Colours are `DAY` and `NIGHT` at the top.
+- `more` in `profile.json`: how many small tiles to show at most. Beyond that the page links to the full list.
+- `chart/draw.py`: the look. `THEMES` and `COLOURS` are at the top. `chart/colours.json` remembers each project's colour.
 - `chart/github.py`: what is read from GitHub. `chart/lettering.py`: text set as outlines.
 - Text in `README.md` outside the `chart:start` and `chart:end` marks is kept. Never edit inside them or in `assets/`.
 
@@ -22,7 +23,9 @@ Say what it does; leave out results and status, which go stale. Don't claim work
 
 ## Rules
 
-- What the chart shows must be true: size and number are the owner's own commits, green is team work, dotted is a fork.
+- What the page shows must be true: one stripe is one of the owner's own commits, a filled tile is a project they have
+  commits in, an outline is team work without their commits, and a dashed outline is a fork.
+- Keep it compact: the owner wants a wide, short page, about one screen high. No long lists or stacks of cards.
 - Keep output identical between runs on the same data. No timestamps, no unseeded randomness.
 - Check both themes, and the narrow version for phones.
 
@@ -45,7 +48,7 @@ decides whether the page still describes the person's work.
    work; rewrite `headline` only if it no longer covers the pinned projects. Keep the owner's own edits, and their
    voice: plain, first person, one sentence, no buzzwords.
 3. Consider the design only when the work has changed direction, or something is crowded, cut off or hard to read.
-4. Redraw with `--offline`, look at all four chart versions and the cards, and run it twice: the second run must change
+4. Redraw with `--offline`, look at the banner and the tiles in all four versions (light, dark, and both for phones), and run it twice: the second run must change
    nothing.
 5. Words and pins may go straight to `main`. Changes to `chart/` go to a branch with a pull request that says what
    changed and why, for the owner to approve. If nothing needs changing, change nothing.

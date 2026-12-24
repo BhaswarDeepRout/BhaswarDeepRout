@@ -12,8 +12,7 @@
     "agent-injection-guard",
     "exploit-early-warning"
   ],
-  "cards": 6,
-  "on_chart": 16,
+  "more": 12,
   "links": [],
   "repos": {
     "aml-graph-detection": {

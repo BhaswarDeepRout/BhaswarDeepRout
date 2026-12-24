@@ -5,7 +5,7 @@ from pathlib import Path
 import uharfbuzz as hb
 
 FONTS = {}
-for _name in ("land", "water", "text", "bold"):
+for _name in ("wide", "text", "bold"):
     _face = hb.Face(hb.Blob.from_file_path(str(Path(__file__).parent / "fonts" / f"{_name}.ttf")))
     FONTS[_name] = (hb.Font(_face), _face.upem)
 

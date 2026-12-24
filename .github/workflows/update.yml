@@ -1,4 +1,4 @@
-name: Redraw the chart
+name: Redraw the page
 
 on:
   schedule:
@@ -27,12 +27,12 @@ jobs:
       - run: python chart/build.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Save the new chart, if anything changed
+      - name: Save the new page, if anything changed
         run: |
-          git add README.md assets chart/positions.json chart/repos.json
+          git add README.md assets chart/colours.json chart/repos.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Redraw the chart"
+          git commit -m "Redraw the page"
           git pull --rebase
           git push
