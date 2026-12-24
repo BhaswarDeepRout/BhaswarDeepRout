@@ -7,18 +7,27 @@
     "BhaswarDeepRout",
     "Bhaswar Deep Rout"
   ],
-  "pinned": [
+  "order": [
     "aml-graph-detection",
     "agent-injection-guard",
-    "exploit-early-warning"
+    "exploit-early-warning",
+    "Wafer Data Analysis",
+    "LossRadar",
+    "Explainable-Diabetes-Risk-Prediction",
+    "Odisha-Energy-Innovation",
+    "learnmate",
+    "mlsurveillanceproj",
+    "dnsresolver",
+    "flutter_application_1",
+    "f1-telemetry-go"
   ],
-  "more": 12,
+  "tiles": 15,
   "private": [
     {
       "title": "Wafer Data Analysis",
+      "summary": "Internship work with a team, in a private repo.",
       "commits": 21,
-      "pull_requests": 2,
-      "note": "Private team internship"
+      "pull_requests": 2
     }
   ],
   "links": [],
@@ -60,7 +69,7 @@
     "Explainable-Diabetes-Risk-Prediction": {
       "title": "Explainable Diabetes Risk",
       "role": "team",
-      "summary": "Explainable machine learning for early diabetes risk, using the Pima Indians Diabetes dataset."
+      "summary": "Explainable machine learning for early diabetes risk, on the Pima dataset."
     },
     "dnsresolver": {
       "title": "DNS Resolver",

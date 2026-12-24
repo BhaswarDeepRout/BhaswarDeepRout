@@ -24,17 +24,37 @@ def slug(name):
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or "repo"
 
 
-def pick(repos, config):
-    """Up to three featured projects (pinned first, then the latest), then the rest with forks last."""
-    by_name = {r["name"]: r for r in repos}
-    chosen = [by_name[n] for n in config["pinned"] if n in by_name]
-    chosen += [r for r in repos if r["role"] != "fork" and r not in chosen]
-    rest = [r for r in repos if r not in chosen[:3]]
+def rank(repos, config):
+    """Every project from most to least impressive, as `order` in profile.json lists them.
+
+    One that is not listed yet takes the seventh place, the first small tile, until someone ranks it. Forks go last.
+    """
     # Work in private repositories: typed in by hand, never read from GitHub, and shown without a link.
-    private = [{"name": f"private-{p['title']}", "title": p["title"], "summary": "", "url": "", "role": "private",
-                "note": p.get("note", "Private"), "language": "", "commits": p.get("commits", 0),
+    private = [{"name": f"private-{p['title']}", "title": p["title"], "summary": p.get("summary", ""), "url": "",
+                "role": "private", "note": p.get("note", ""), "language": "", "commits": p.get("commits", 0),
                 "pulls": p.get("pull_requests", 0)} for p in config["private"]]
-    return chosen[:3], [*private, *sorted(rest, key=lambda r: r["role"] == "fork")][: config["more"]]
+    left = [*private, *repos]
+    listed = []
+    for name in config["order"]:
+        found = next((r for r in left if name in (r["name"], r["title"])), None)
+        if found:
+            listed.append(found)
+            left.remove(found)
+    fresh = [r for r in left if r["role"] != "fork"]
+    ranked = [*listed[:6], *fresh, *listed[6:], *(r for r in left if r["role"] == "fork")]
+    return ranked[: config["tiles"]]
+
+
+def rows(ranked):
+    """Three large tiles, three medium, then small ones: three or four to a row, whichever leaves no gap."""
+    out = [("large", 3, ranked[:3]), ("medium", 3, ranked[3:6])]
+    small = ranked[6:]
+    while small:
+        n = 3 if len(small) % 4 and len(small) >= 3 else 4
+        n = 3 if len(small) < 3 else n
+        out.append(("small", n, small[:n]))
+        small = small[n:]
+    return [r for r in out if r[2]]
 
 
 def picture(stem, alt, share):
@@ -53,7 +73,7 @@ def page(repos, tiles, config, login):
     # No spaces between the tiles: they have to sit edge to edge to share a row.
     row = []
     for r, share in tiles:
-        image = picture(f"tile-{slug(r['name'])}", ": ".join(filter(None, (r["title"], r["summary"] or r.get("note")))), share)
+        image = picture(f"tile-{slug(r['name'])}", ": ".join(filter(None, (r["title"], r["summary"] or r.get("note", "")))), share)
         row.append(f'<a href="{escape(r["url"], quote=True)}">{image}</a>' if r["url"] else image)
     out.append("<p>" + "".join(row) + "</p>")
     links = list(config["links"])
@@ -65,7 +85,7 @@ def page(repos, tiles, config, login):
 
 
 def main():
-    config = {"pinned": [], "more": 12, "links": [], "commit_names": [], "private": [], "repos": {}, "timezone": "UTC", "headline": ""}
+    config = {"order": [], "tiles": 15, "links": [], "commit_names": [], "private": [], "repos": {}, "timezone": "UTC", "headline": ""}
     config |= json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
     login = os.environ.get("GITHUB_REPOSITORY_OWNER") or config["login"]
     config.setdefault("name", login)
@@ -79,22 +99,24 @@ def main():
     repos = github.describe(repos, config)
     if not repos:
         raise SystemExit("Every repository is hidden in profile.json; leaving the page as it is.")
-    featured, rest = pick(repos, config)
-    for name in (*config["pinned"], *config["repos"]):
-        if name not in {r["name"] for r in repos} and not config["repos"].get(name, {}).get("hide"):
+    ranked = rank(repos, config)
+    known = {n for r in [*repos, *ranked] for n in (r["name"], r["title"])}
+    for name in (*config["order"], *config["repos"]):
+        if name not in known and not config["repos"].get(name, {}).get("hide"):
             print(f"note: profile.json mentions {name}, which is not among the public repositories", file=sys.stderr)
 
-    colours = draw.assign([*featured, *repos], json.loads(STATE.read_text()) if STATE.exists() else {})
-    files = {}
-    across = 3 if len(rest) % 4 and len(rest) % 3 == 0 else 4  # whichever leaves no gap in the last row
+    colours = draw.assign([*(r for r in ranked if r["url"]), *repos], json.loads(STATE.read_text()) if STATE.exists() else {})
+    files, tiles = {}, []
     for narrow in (False, True):
         for theme in draw.THEMES:
-            end = f"{'-narrow' if narrow else ''}-{theme}.svg"
-            files["banner" + end] = draw.banner(repos, colours, config, theme, narrow, zone)
-            for group, columns in ((featured, 3), (rest, across)):
-                for i, r in enumerate(group):
-                    files[f"tile-{slug(r['name'])}{end}"] = draw.tile(r, colours, theme, narrow, i % columns, columns, group is featured)
-    tiles = [(r, "33.33%") for r in featured] + [(r, "25%" if across == 4 else "33.33%") for r in rest]
+            files[f"banner{'-narrow' if narrow else ''}-{theme}.svg"] = draw.banner(repos, colours, config, theme, narrow, zone)
+    for size, columns, group in rows(ranked):
+        for i, r in enumerate(group):
+            tiles.append((r, "33.33%" if columns == 3 else "25%"))
+            for narrow in (False, True):
+                for theme in draw.THEMES:
+                    name = f"tile-{slug(r['name'])}{'-narrow' if narrow else ''}-{theme}.svg"
+                    files[name] = draw.tile(r, colours, theme, narrow, i, columns, size)
 
     ASSETS.mkdir(exist_ok=True)
     for old in ASSETS.glob("*.svg"):
@@ -111,7 +133,7 @@ def main():
     else:
         text = block + "\n\n" + text if text.strip() else block + "\n"
     README.write_text(text, encoding="utf-8", newline="\n")
-    print(f"Drew {len(repos)} repositories, {len(featured)} featured.")
+    print(f"Drew {len(repos)} repositories, {len(tiles)} as tiles.")
 
 
 if __name__ == "__main__":

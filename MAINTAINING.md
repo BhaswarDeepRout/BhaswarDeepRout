@@ -6,13 +6,15 @@ runs it every hour and commits only when something changed.
 
 ## Where to change things
 
-- `profile.json`: name, headline, timezone, links, up to three `pinned` (featured) projects, and per-repository `title`,
+- `profile.json`: name, headline, timezone, links, `order`, and per-repository `title`,
   `summary`, `language`, `role` (`own`, `team`, `fork`) or `hide: true`. Most requests need only this file.
-- `private` in `profile.json`: work in private repositories, typed in by hand as `title`, `note`, `commits` and
+- `private` in `profile.json`: work in private repositories, typed in by hand as `title`, `summary`, `commits` and
   `pull_requests`. It is never read from GitHub. Add or change an entry only when the owner asks, and never add details from a private repository.
 - `commit_names` in `profile.json`: git author names to count when GitHub can't link a commit to the account, for
   example after a mistyped email.
-- `more` in `profile.json`: how many small tiles to show at most. Beyond that the page links to the full list.
+- `order` in `profile.json`: every project from most to least impressive. The first three get large tiles, the next three
+  medium ones, the rest small ones. A repository that isn't listed takes the seventh place until it is ranked.
+- `tiles` in `profile.json`: how many tiles to show at most. Beyond that the page links to the full list.
 - `chart/draw.py`: the look. `THEMES` and `COLOURS` are at the top. `chart/colours.json` remembers each project's colour.
 - `chart/github.py`: what is read from GitHub. `chart/lettering.py`: text set as outlines.
 - Text in `README.md` outside the `chart:start` and `chart:end` marks is kept. Never edit inside them or in `assets/`.
@@ -20,7 +22,8 @@ runs it every hour and commits only when something changed.
 ## Adding a repository
 
 It appears by itself. Without an entry in `profile.json`, its text is the GitHub description, or else the first
-paragraph of its README. When asked to describe one, read its README and write a `summary` of at most 130 characters.
+paragraph of its README. When asked to describe one, read its README and write a `summary` of at most 130 characters,
+with a first sentence that stands alone in 75 (medium tiles show only that).
 Say what it does; leave out results and status, which go stale. Don't claim work that its commits or README don't show.
 
 ## Rules
@@ -46,8 +49,10 @@ decides whether the page still describes the person's work.
 
 1. Compare `chart/repos.json` with `profile.json`. New repositories have no entry. Read their READMEs, and reread those
    of repositories pushed since `profile.json` last changed.
-2. In `profile.json`, add or correct summaries and titles; choose up to three `pinned` projects by substance and recent
-   work; rewrite `headline` only if it no longer covers the pinned projects. Keep the owner's own edits, and their
+2. In `profile.json`, add or correct summaries and titles; put new repositories in their place in
+   `order` and move others only when their substance has clearly changed. Judge by how hard the problem is, how much has
+   been built and tested, and how much of it is the owner's own work. Recent pushes alone don't count. Rewrite `headline`
+   only if it no longer covers the top three. Keep the owner's own edits, and their
    voice: plain, first person, one sentence, no buzzwords.
 3. Consider the design only when the work has changed direction, or something is crowded, cut off or hard to read.
 4. Redraw with `--offline`, look at the banner and the tiles in all four versions (light, dark, and both for phones), and run it twice: the second run must change

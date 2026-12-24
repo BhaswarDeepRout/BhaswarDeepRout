@@ -98,14 +98,17 @@ def facts(repo):
     return first, repo["language"]
 
 
-def tile(repo, colours, theme, narrow, column, columns, featured):
-    """One project. Filled when I have commits in it, outlined when I don't."""
+HEIGHTS = {"large": (138, 96), "medium": (94, 74), "small": (54, 62)}  # wide page, phone
+
+
+def tile(repo, colours, theme, narrow, column, columns, size):
+    """One project. Filled when I have public commits in it, outlined when I don't."""
     c, text, body = THEMES[theme], Lettering(), []
     slot = (NARROW if narrow else WIDE) / columns
     gap = 6 if narrow else GAP
     w = slot - gap * (columns - 1) / columns
     x = column * gap / columns  # shifts each tile inside its slot so that the row's outer edges line up
-    h = (92 if narrow else 126) if featured else (64 if narrow else 54)
+    h = HEIGHTS[size][narrow]
     fill = colours.get(repo["name"])
     ink, soft = (on(fill), on(fill)) if fill else (c["ink"], c["soft"])
     if fill:
@@ -116,25 +119,32 @@ def tile(repo, colours, theme, narrow, column, columns, featured):
     pad = 9 if narrow else 13
     x, room = x + pad, w - 2 * pad
     first, second = facts(repo)
+
     if narrow:
-        size, y = (13.5, 20) if featured else (11.5, 17)
-        for t in wrap(repo["title"], "bold", size, room, 3 if featured else 2):
-            body.append(text.put(t, x, y, "bold", size, ink))
-            y += size * 1.16
+        letter = {"large": 14.5, "medium": 12.5, "small": 11.5}[size]
+        y = letter + 6
+        for t in wrap(repo["title"], "bold", letter, room, 3 if size == "large" else 2):
+            body.append(text.put(t, x, y, "bold", letter, ink))
+            y += letter * 1.16
         body.append(text.put(wrap(first, "text", 11, room, 1)[0], x, h - 9, "text", 11, soft))
-    elif featured:
-        size = min(16, 16 * room / width(repo["title"], "wide", 16)) if width(repo["title"], "wide", 16) < room * 1.25 else 14
-        body.append(text.put(wrap(repo["title"], "wide", size, room, 1)[0], x, 27, "wide", size, ink))
-        y = 47
-        for t in wrap(repo["summary"], "text", 13, room, 3):
-            body.append(text.put(t, x, y, "text", 13, ink))
-            y += 17
-        body.append(text.put(first, x, h - 13, "bold", 12.5, ink))
-        body.append(text.put(second, x + width(first, "bold", 12.5) + 12, h - 13, "text", 12.5, ink))
-    else:
-        body.append(text.put(wrap(repo["title"], "bold", 14, room, 1)[0], x, 23, "bold", 14, ink))
-        body.append(text.put(first, x, 41, "text", 12.5, soft))
-        after = x + width(first, "text", 12.5) + 10
-        if second and after + width(second, "text", 12.5) <= x + room:
-            body.append(text.put(second, after, 41, "text", 12.5, soft))
-    return svg(round(slot, 3), h + (1 if narrow else 2), repo["title"], body, text)
+        return svg(round(slot, 3), h + 1, repo["title"], body, text)
+
+    font, letter, y = {"large": ("wide", 18, 30), "medium": ("bold", 15.5, 24), "small": ("bold", 14, 23)}[size]
+    letter = max(letter * 0.8, min(letter, letter * room / width(repo["title"], font, letter)))
+    body.append(text.put(wrap(repo["title"], font, letter, room, 1)[0], x, y, font, letter, ink))
+    if size != "small":
+        most, small = (3, 13) if size == "large" else (2, 12.5)
+        summary = repo["summary"]
+        if len(" ".join(wrap(summary, "text", small, room, most))) < len(summary):  # too long: the first sentence alone
+            summary = summary.split(". ")[0].rstrip(".") + "."
+        y += 4
+        for t in wrap(summary, "text", small, room, most):
+            y += small * 1.32
+            body.append(text.put(t, x, y, "text", small, ink))
+    strong = "bold" if size == "large" else "text"
+    base = h - 13
+    body.append(text.put(first, x, base, strong, 12.5, soft))
+    after = x + width(first, strong, 12.5) + 11
+    if second and after + width(second, "text", 12.5) <= x + room:
+        body.append(text.put(second, after, base, "text", 12.5, soft))
+    return svg(round(slot, 3), h + 2, repo["title"], body, text)
