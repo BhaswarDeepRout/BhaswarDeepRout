@@ -69,7 +69,7 @@ def page(repos, cards, rest, config):
 
 
 def main():
-    config = {"pinned": [], "cards": 6, "on_chart": 16, "links": [], "repos": {}, "timezone": "UTC", "headline": ""}
+    config = {"pinned": [], "cards": 6, "on_chart": 16, "links": [], "commit_names": [], "repos": {}, "timezone": "UTC", "headline": ""}
     config |= json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
     login = os.environ.get("GITHUB_REPOSITORY_OWNER") or config["login"]
     config.setdefault("name", login)
@@ -79,7 +79,7 @@ def main():
     if "--offline" in sys.argv:
         repos = json.loads(SAVED.read_text(encoding="utf-8"))
     else:
-        repos = github.load(login)
+        repos = github.load(login, config["commit_names"])
         SAVED.write_text(json.dumps(repos, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     repos = github.describe(repos, config)
     if not repos:

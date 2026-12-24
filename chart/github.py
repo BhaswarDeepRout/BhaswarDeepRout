@@ -73,14 +73,31 @@ def readme(full_name):
     return base64.b64decode(data["content"]).decode("utf-8", "replace")
 
 
-def load(login):
+def own_commits(base, login, names):
+    """Commits by `login`, plus those signed with one of `names` that GitHub could not tie to any account.
+
+    That happens when git was set up with a mistyped or unregistered email. Only the latest 500 commits are searched.
+    """
+    mine = {c["sha"]: c for c in pages(f"{base}/commits", author=login)}
+    for page in range(1, 6 if names else 1):
+        batch, _ = get(f"{base}/commits", per_page=100, page=page)
+        for c in batch or []:
+            if not c["author"] and c["commit"]["author"]["name"] in names:
+                mine[c["sha"]] = c
+        if len(batch or []) < 100:
+            break
+    return sorted(mine.values(), key=lambda c: c["commit"]["author"]["date"], reverse=True)
+
+
+def load(login, names=()):
     """What GitHub says about every public repository of `login`, with that person's own commits in each."""
     repos = []
     for r in pages(f"/users/{login}/repos", type="owner", sort="pushed"):
         if r["name"].lower() == login.lower() or r["private"]:
             continue
         base = f"/repos/{r['full_name']}"
-        mine = pages(f"{base}/commits", author=login)
+        mine = own_commits(base, login, names)
+        languages = get(f"{base}/languages")[0] or {}
         subjects = [c["commit"]["message"].strip().split("\n")[0] for c in mine]
         repos.append({
             "name": r["name"],
@@ -88,8 +105,8 @@ def load(login):
             "fork": r["fork"],
             "description": r["description"] or "",
             "readme": first_paragraph(readme(r["full_name"])),
-            "language": r["language"] or "",
-            "languages": get(f"{base}/languages")[0] or {},
+            "language": r["language"] or next(iter(languages), ""),
+            "languages": languages,
             "created": r["created_at"],
             "pushed": r["pushed_at"] or r["created_at"],
             "commits": len(mine),
@@ -114,6 +131,7 @@ def describe(repos, config):
         out.append({
             **r,
             "role": role,
+            "language": extra.get("language") or r["language"],
             "title": extra.get("title") or words[:1].upper() + words[1:],
             "summary": extra.get("summary") or r["description"] or (r["readme"] if role != "fork" else ""),
         })

@@ -6,8 +6,10 @@ commits only when something changed.
 
 ## Where to change things
 
-- `profile.json`: name, headline, timezone, links, pinned cards, and per-repository `title`, `summary`, `role`
+- `profile.json`: name, headline, timezone, links, pinned cards, and per-repository `title`, `summary`, `language`, `role`
   (`own`, `team`, `fork`) or `hide: true`. Most requests need only this file.
+- `commit_names` in `profile.json`: git author names to count when GitHub can't link a commit to the account, for
+  example after a mistyped email.
 - `chart/draw.py`: the look. Colours are `DAY` and `NIGHT` at the top.
 - `chart/github.py`: what is read from GitHub. `chart/lettering.py`: text set as outlines.
 - Text in `README.md` outside the `chart:start` and `chart:end` marks is kept. Never edit inside them or in `assets/`.
