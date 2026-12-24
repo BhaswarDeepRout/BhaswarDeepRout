@@ -12,10 +12,12 @@
 
 <b>Also on the chart</b>
 
+- <a href="https://github.com/BhaswarDeepRout/Explainable-Diabetes-Risk-Prediction">Explainable Diabetes Risk</a>: Explainable machine learning for early diabetes risk, using the Pima Indians Diabetes dataset.
+- <a href="https://github.com/BhaswarDeepRout/dnsresolver">DNS Resolver</a>: Groundwork for a Windows DNS resolver in Java, with caching and encrypted lookups.
 - <a href="https://github.com/BhaswarDeepRout/flutter_application_1">Flutter Application 1</a>: A first Flutter app.
 - <a href="https://github.com/BhaswarDeepRout/mlsurveillanceproj">Conveyor Surveillance</a>: Counts people in a conveyor zone with YOLOv8 and logs a violation when there are more than five.
 
-<b>Forks</b>: <a href="https://github.com/BhaswarDeepRout/Explainable-Diabetes-Risk-Prediction">Explainable Diabetes Risk</a>, <a href="https://github.com/BhaswarDeepRout/dnsresolver">DNS Resolver</a>, <a href="https://github.com/BhaswarDeepRout/f1-telemetry-go">F1 Telemetry Go</a>
+<b>Forks</b>: <a href="https://github.com/BhaswarDeepRout/f1-telemetry-go">F1 Telemetry Go</a>
 
 <sub>This chart redraws itself when my repositories change.</sub>
 <!-- chart:end -->
