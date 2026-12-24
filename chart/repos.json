@@ -98,7 +98,7 @@
   "fork": true,
   "description": "",
   "readme": "LossRadar estimates AT&C loss for every 11 kV feeder, generates dynamic next-month forecasts for all 1,300 feeders using past loss where available, flags peer-adjusted billing-efficiency drops, explains risk drivers in plain English via SHAP, and ranks next-month TPCODL sections by likely irregularity type and expected assessment value (INR).",
-  "language": "",
+  "language": "Python",
   "languages": {
    "Python": 199691,
    "JavaScript": 141260,
@@ -118,7 +118,7 @@
   "fork": true,
   "description": "",
   "readme": "",
-  "language": "",
+  "language": "Python",
   "languages": {
    "Python": 67102
   },
@@ -146,10 +146,14 @@
   },
   "created": "2026-09-19T22:09:12Z",
   "pushed": "2026-10-05T17:14:51Z",
-  "commits": 0,
+  "commits": 3,
   "total": 81,
-  "dates": [],
-  "latest": ""
+  "dates": [
+   "2026-08-24T17:51:46Z",
+   "2026-08-24T17:44:50Z",
+   "2026-08-24T17:39:35Z"
+  ],
+  "latest": "code changes"
  },
  {
   "name": "Explainable-Diabetes-Risk-Prediction",
@@ -157,7 +161,7 @@
   "fork": true,
   "description": "",
   "readme": "An explainable machine-learning study for early diabetes-risk prediction using the Pima Indians Diabetes dataset.",
-  "language": "",
+  "language": "Python",
   "languages": {
    "Python": 178419,
    "TeX": 20148,
@@ -176,7 +180,7 @@
   "fork": true,
   "description": "",
   "readme": "",
-  "language": "",
+  "language": "PowerShell",
   "languages": {
    "PowerShell": 2309,
    "Java": 806
@@ -207,10 +211,16 @@
   },
   "created": "2025-08-21T14:54:06Z",
   "pushed": "2025-08-23T04:02:53Z",
-  "commits": 0,
-  "total": 0,
-  "dates": [],
-  "latest": ""
+  "commits": 5,
+  "total": 5,
+  "dates": [
+   "2025-08-23T04:02:49Z",
+   "2025-08-23T03:54:36Z",
+   "2025-08-22T19:25:10Z",
+   "2025-08-22T19:16:44Z",
+   "2025-08-21T14:54:06Z"
+  ],
+  "latest": "added dialog box for info"
  },
  {
   "name": "mlsurveillanceproj",
@@ -246,7 +256,7 @@
   "fork": true,
   "description": "F1 Game Telemetry Client written in Go (no dependency)",
   "readme": "Telemetry client for F1 Game, written in Go. Supports the F1 UDP 2022 and previous formats.",
-  "language": "",
+  "language": "Go",
   "languages": {
    "Go": 73277,
    "JavaScript": 1060,
