@@ -1,0 +1,58 @@
+{
+  "login": "BhaswarDeepRout",
+  "name": "Bhaswar Deep Rout",
+  "headline": "I work on machine learning that finds what is trying to stay hidden: laundered money, injected prompts, the next flaw to be exploited.",
+  "timezone": "Asia/Kolkata",
+  "pinned": [
+    "aml-graph-detection",
+    "agent-injection-guard",
+    "exploit-early-warning"
+  ],
+  "cards": 6,
+  "on_chart": 16,
+  "links": [],
+  "repos": {
+    "aml-graph-detection": {
+      "title": "AML Graph Detection",
+      "summary": "Finds money laundering by the shape of the money flow, testing graph neural networks against strong gradient-boosted baselines."
+    },
+    "agent-injection-guard": {
+      "title": "Agent Injection Guard",
+      "summary": "Can one small model catch instructions hidden in what an AI agent reads, on attack benchmarks it never saw in training?"
+    },
+    "exploit-early-warning": {
+      "title": "Exploit Early Warning",
+      "summary": "On the day a security flaw is published, can a model rank its risk of attack better than CVSS and EPSS?"
+    },
+    "LossRadar": {
+      "role": "team",
+      "summary": "Estimates and forecasts electricity losses for 1,300 feeders. Odisha Energy Innovation Hackathon 2027, problem 03."
+    },
+    "Odisha-Energy-Innovation": {
+      "role": "team",
+      "title": "SevaSense",
+      "summary": "Sorts electricity complaints by type, routes them to an office and predicts response time. Odisha Energy Innovation Hackathon 2027, problem 06."
+    },
+    "learnmate": {
+      "title": "LearnMate AI",
+      "summary": "Learning and assessment platform for the SSC JE Civil Engineering exam."
+    },
+    "mlsurveillanceproj": {
+      "title": "Conveyor Surveillance",
+      "summary": "Counts people in a conveyor zone with YOLOv8 and logs a violation when there are more than five."
+    },
+    "flutter_application_1": {
+      "title": "Flutter Application 1",
+      "summary": "A first Flutter app."
+    },
+    "Explainable-Diabetes-Risk-Prediction": {
+      "title": "Explainable Diabetes Risk"
+    },
+    "dnsresolver": {
+      "title": "DNS Resolver"
+    },
+    "f1-telemetry-go": {
+      "title": "F1 Telemetry Go"
+    }
+  }
+}

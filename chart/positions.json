@@ -1,0 +1,100 @@
+{
+ "narrow": {
+  "height": 690,
+  "islands": {
+   "Explainable-Diabetes-Risk-Prediction": [
+    284.2,
+    150.0
+   ],
+   "LossRadar": [
+    188.5,
+    610.4
+   ],
+   "Odisha-Energy-Innovation": [
+    331.4,
+    389.7
+   ],
+   "agent-injection-guard": [
+    219.1,
+    495.4
+   ],
+   "aml-graph-detection": [
+    109.5,
+    273.9
+   ],
+   "dnsresolver": [
+    333.4,
+    519.8
+   ],
+   "exploit-early-warning": [
+    88.8,
+    454.9
+   ],
+   "f1-telemetry-go": [
+    70.5,
+    144.3
+   ],
+   "flutter_application_1": [
+    79.1,
+    597.5
+   ],
+   "learnmate": [
+    318.2,
+    614.2
+   ],
+   "mlsurveillanceproj": [
+    303.6,
+    258.3
+   ]
+  }
+ },
+ "wide": {
+  "height": 440,
+  "islands": {
+   "Explainable-Diabetes-Risk-Prediction": [
+    566.6,
+    350.0
+   ],
+   "LossRadar": [
+    125.5,
+    357.6
+   ],
+   "Odisha-Energy-Innovation": [
+    250.3,
+    344.7
+   ],
+   "agent-injection-guard": [
+    390.5,
+    317.2
+   ],
+   "aml-graph-detection": [
+    739.0,
+    294.1
+   ],
+   "dnsresolver": [
+    432.1,
+    181.4
+   ],
+   "exploit-early-warning": [
+    89.6,
+    198.2
+   ],
+   "f1-telemetry-go": [
+    567.8,
+    51.8
+   ],
+   "flutter_application_1": [
+    255.1,
+    210.7
+   ],
+   "learnmate": [
+    716.0,
+    98.9
+   ],
+   "mlsurveillanceproj": [
+    573.3,
+    214.3
+   ]
+  }
+ }
+}
