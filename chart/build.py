@@ -30,7 +30,11 @@ def pick(repos, config):
     chosen = [by_name[n] for n in config["pinned"] if n in by_name]
     chosen += [r for r in repos if r["role"] != "fork" and r not in chosen]
     rest = [r for r in repos if r not in chosen[:3]]
-    return chosen[:3], sorted(rest, key=lambda r: r["role"] == "fork")[: config["more"]]
+    # Work in private repositories: typed in by hand, never read from GitHub, and shown without a link.
+    private = [{"name": f"private-{p['title']}", "title": p["title"], "summary": "", "url": "", "role": "private",
+                "note": p.get("note", "Private"), "language": "", "commits": p.get("commits", 0),
+                "pulls": p.get("pull_requests", 0)} for p in config["private"]]
+    return chosen[:3], [*private, *sorted(rest, key=lambda r: r["role"] == "fork")][: config["more"]]
 
 
 def picture(stem, alt, share):
@@ -47,12 +51,13 @@ def picture(stem, alt, share):
 def page(repos, tiles, config, login):
     out = [picture("banner", f"{config['name']}. {config['headline']}", "100%"), ""]
     # No spaces between the tiles: they have to sit edge to edge to share a row.
-    out.append("<p>" + "".join(
-        f'<a href="{escape(r["url"], quote=True)}">'
-        + picture(f"tile-{slug(r['name'])}", ": ".join(filter(None, (r["title"], r["summary"]))), share) + "</a>"
-        for r, share in tiles) + "</p>")
+    row = []
+    for r, share in tiles:
+        image = picture(f"tile-{slug(r['name'])}", ": ".join(filter(None, (r["title"], r["summary"] or r.get("note")))), share)
+        row.append(f'<a href="{escape(r["url"], quote=True)}">{image}</a>' if r["url"] else image)
+    out.append("<p>" + "".join(row) + "</p>")
     links = list(config["links"])
-    if len(tiles) < len(repos):
+    if sum(1 for r, _ in tiles if r["url"]) < len(repos):
         links.append({"text": f"All {len(repos)} repositories", "url": f"https://github.com/{login}?tab=repositories"})
     if links:
         out += ["", "<p>" + " &nbsp; ".join(f'<a href="{escape(l["url"], quote=True)}">{escape(l["text"])}</a>' for l in links) + "</p>"]
@@ -60,7 +65,7 @@ def page(repos, tiles, config, login):
 
 
 def main():
-    config = {"pinned": [], "more": 12, "links": [], "commit_names": [], "repos": {}, "timezone": "UTC", "headline": ""}
+    config = {"pinned": [], "more": 12, "links": [], "commit_names": [], "private": [], "repos": {}, "timezone": "UTC", "headline": ""}
     config |= json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
     login = os.environ.get("GITHUB_REPOSITORY_OWNER") or config["login"]
     config.setdefault("name", login)
@@ -80,15 +85,16 @@ def main():
             print(f"note: profile.json mentions {name}, which is not among the public repositories", file=sys.stderr)
 
     colours = draw.assign([*featured, *repos], json.loads(STATE.read_text()) if STATE.exists() else {})
-    files, tiles = {}, []
+    files = {}
+    across = 3 if len(rest) % 4 and len(rest) % 3 == 0 else 4  # whichever leaves no gap in the last row
     for narrow in (False, True):
         for theme in draw.THEMES:
             end = f"{'-narrow' if narrow else ''}-{theme}.svg"
             files["banner" + end] = draw.banner(repos, colours, config, theme, narrow, zone)
-            for group, columns in ((featured, 3), (rest, 4)):
+            for group, columns in ((featured, 3), (rest, across)):
                 for i, r in enumerate(group):
-                    files[f"tile-{slug(r['name'])}{end}"] = draw.tile(r, colours, theme, narrow, i % columns, columns, columns == 3)
-    tiles = [(r, "33.33%") for r in featured] + [(r, "25%") for r in rest]
+                    files[f"tile-{slug(r['name'])}{end}"] = draw.tile(r, colours, theme, narrow, i % columns, columns, group is featured)
+    tiles = [(r, "33.33%") for r in featured] + [(r, "25%" if across == 4 else "33.33%") for r in rest]
 
     ASSETS.mkdir(exist_ok=True)
     for old in ASSETS.glob("*.svg"):

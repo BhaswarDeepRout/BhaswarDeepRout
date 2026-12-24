@@ -8,6 +8,8 @@ runs it every hour and commits only when something changed.
 
 - `profile.json`: name, headline, timezone, links, up to three `pinned` (featured) projects, and per-repository `title`,
   `summary`, `language`, `role` (`own`, `team`, `fork`) or `hide: true`. Most requests need only this file.
+- `private` in `profile.json`: work in private repositories, typed in by hand as `title`, `note`, `commits` and
+  `pull_requests`. It is never read from GitHub. Add or change an entry only when the owner asks, and never add details from a private repository.
 - `commit_names` in `profile.json`: git author names to count when GitHub can't link a commit to the account, for
   example after a mistyped email.
 - `more` in `profile.json`: how many small tiles to show at most. Beyond that the page links to the full list.
@@ -23,8 +25,8 @@ Say what it does; leave out results and status, which go stale. Don't claim work
 
 ## Rules
 
-- What the page shows must be true: one stripe is one of the owner's own commits, a filled tile is a project they have
-  commits in, an outline is team work without their commits, and a dashed outline is a fork.
+- What the page shows must be true: one stripe is one of the owner's own public commits, a filled tile is a project they have
+  commits in, an outline is private work or team work without their commits, and a dashed outline is a fork.
 - Keep it compact: the owner wants a wide, short page, about one screen high. No long lists or stacks of cards.
 - Keep output identical between runs on the same data. No timestamps, no unseeded randomness.
 - Check both themes, and the narrow version for phones.

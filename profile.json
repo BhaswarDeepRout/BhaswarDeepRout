@@ -13,6 +13,14 @@
     "exploit-early-warning"
   ],
   "more": 12,
+  "private": [
+    {
+      "title": "Wafer Data Analysis",
+      "commits": 21,
+      "pull_requests": 2,
+      "note": "Private team internship"
+    }
+  ],
   "links": [],
   "repos": {
     "aml-graph-detection": {

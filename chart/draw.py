@@ -81,7 +81,7 @@ def banner(repos, colours, config, theme, narrow, zone):
         y = top + tall + 19
         body.append(text.put(day(stripes[0][0], zone), 0, y, "text", 12, c["soft"]))
         body.append(text.put(day(stripes[-1][0], zone), W, y, "text", 12, c["soft"], "end"))
-        note = "One stripe per commit" if narrow else "One stripe for each of my commits, in the colour of its project"
+        note = "One stripe per public commit" if narrow else "One stripe for each of my public commits, in the colour of its project"
         body.append(text.put(note, W / 2, y, "text", 12, c["soft"], "middle"))
     else:
         y = top
@@ -89,6 +89,9 @@ def banner(repos, colours, config, theme, narrow, zone):
 
 
 def facts(repo):
+    if repo["role"] == "private":
+        counts = [f"{n} {word}{'' if n == 1 else 's'}" for n, word in ((repo["commits"], "commit"), (repo["pulls"], "PR")) if n]
+        return (", ".join(counts), repo["note"]) if counts else (repo["note"], "")
     first = {"own": f"{repo['commits']} commit" + ("" if repo["commits"] == 1 else "s"), "fork": "Fork"}.get(repo["role"])
     if repo["role"] == "team":
         first = f"{repo['commits']} of {repo['total']} commits" if repo["commits"] else "Team project"
