@@ -51,10 +51,15 @@
       "language": "Dart"
     },
     "Explainable-Diabetes-Risk-Prediction": {
-      "title": "Explainable Diabetes Risk"
+      "title": "Explainable Diabetes Risk",
+      "role": "team",
+      "summary": "Explainable machine learning for early diabetes risk, using the Pima Indians Diabetes dataset."
     },
     "dnsresolver": {
-      "title": "DNS Resolver"
+      "title": "DNS Resolver",
+      "role": "team",
+      "language": "Java",
+      "summary": "Groundwork for a Windows DNS resolver in Java, with caching and encrypted lookups."
     },
     "f1-telemetry-go": {
       "title": "F1 Telemetry Go"
