@@ -10,14 +10,15 @@
    "Python": 1290
   },
   "created": "2026-12-24T18:10:30Z",
-  "pushed": "2026-12-24T20:01:17Z",
-  "commits": 2,
-  "total": 2,
+  "pushed": "2026-12-24T20:13:36Z",
+  "commits": 3,
+  "total": 3,
   "dates": [
+   "2026-12-24T20:13:35Z",
    "2026-12-24T20:01:04Z",
    "2026-12-24T18:24:43Z"
   ],
-  "latest": "Rebuild the dataset and reproduce the pilot"
+  "latest": "Fix the Milestone 2 comparison before running any model"
  },
  {
   "name": "agent-injection-guard",
