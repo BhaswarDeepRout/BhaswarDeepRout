@@ -7,15 +7,14 @@
 <a href="https://github.com/BhaswarDeepRout/exploit-early-warning"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-exploit-early-warning-dark.svg"><img src="assets/card-exploit-early-warning-light.svg" width="420" alt="Exploit Early Warning: On the day a security flaw is published, can a model rank its risk of attack better than CVSS and EPSS?"></picture></a>
 <a href="https://github.com/BhaswarDeepRout/LossRadar"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-lossradar-dark.svg"><img src="assets/card-lossradar-light.svg" width="420" alt="LossRadar: Estimates and forecasts electricity losses for 1,300 feeders. Odisha Energy Innovation Hackathon 2027, problem 03."></picture></a>
 <a href="https://github.com/BhaswarDeepRout/Odisha-Energy-Innovation"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-odisha-energy-innovation-dark.svg"><img src="assets/card-odisha-energy-innovation-light.svg" width="420" alt="SevaSense: Sorts electricity complaints by type, routes them to an office and predicts response time. Odisha Energy Innovation Hackathon 2027, problem 06."></picture></a>
-<a href="https://github.com/BhaswarDeepRout/learnmate"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-learnmate-dark.svg"><img src="assets/card-learnmate-light.svg" width="420" alt="LearnMate AI: Learning and assessment platform for the SSC JE Civil Engineering exam."></picture></a>
+<a href="https://github.com/BhaswarDeepRout/flutter_application_1"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-flutter-application-1-dark.svg"><img src="assets/card-flutter-application-1-light.svg" width="420" alt="Flutter Application 1: A first Flutter app."></picture></a>
 </p>
 
 <b>Also on the chart</b>
 
-- <a href="https://github.com/BhaswarDeepRout/flutter_application_1">Flutter Application 1</a>: A first Flutter app.
 - <a href="https://github.com/BhaswarDeepRout/mlsurveillanceproj">Conveyor Surveillance</a>: Counts people in a conveyor zone with YOLOv8 and logs a violation when there are more than five.
 
-<b>Forks</b>: <a href="https://github.com/BhaswarDeepRout/Explainable-Diabetes-Risk-Prediction">Explainable Diabetes Risk</a>, <a href="https://github.com/BhaswarDeepRout/dnsresolver">DNS Resolver</a>, <a href="https://github.com/BhaswarDeepRout/f1-telemetry-go">F1 Telemetry Go</a>
+<b>Forks</b>: <a href="https://github.com/BhaswarDeepRout/learnmate">LearnMate AI</a>, <a href="https://github.com/BhaswarDeepRout/Explainable-Diabetes-Risk-Prediction">Explainable Diabetes Risk</a>, <a href="https://github.com/BhaswarDeepRout/dnsresolver">DNS Resolver</a>, <a href="https://github.com/BhaswarDeepRout/f1-telemetry-go">F1 Telemetry Go</a>
 
 <sub>This chart redraws itself when my repositories change.</sub>
 <!-- chart:end -->
