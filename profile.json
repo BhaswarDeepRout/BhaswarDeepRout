@@ -91,6 +91,7 @@
       "drawing": "ranking",
       "header": {
         "tools": [
+          "scikit-learn",
           "PyTorch",
           "LightGBM"
         ],
@@ -101,7 +102,7 @@
           "Locked test",
           "Live predictions"
         ],
-        "done": 2
+        "done": 3
       }
     },
     "LossRadar": {
