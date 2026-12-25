@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 import draw
 import github
+import header
 
 ROOT = Path(__file__).resolve().parent.parent
 ASSETS, README, STATE = ROOT / "assets", ROOT / "README.md", ROOT / "chart" / "colours.json"
@@ -119,6 +120,13 @@ def main():
                 for theme in draw.THEMES:
                     name = f"tile-{slug(r['name'])}{'-narrow' if narrow else ''}-{theme}.svg"
                     files[name] = draw.tile(r, colours, theme, narrow, i, columns, size, r["name"] == latest)
+
+    # Headers for the projects' own READMEs, which show these files from here.
+    for r in repos:
+        if config["repos"].get(r["name"], {}).get("header"):
+            for narrow in (False, True):
+                for theme in draw.THEMES:
+                    files[f"readme-{slug(r['name'])}{'-narrow' if narrow else ''}-{theme}.svg"] = header.header(r, colours, theme, narrow)
 
     ASSETS.mkdir(exist_ok=True)
     for old in ASSETS.glob("*.svg"):

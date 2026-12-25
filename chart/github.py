@@ -140,6 +140,7 @@ def describe(repos, config):
             **r,
             "role": role,
             "drawing": extra.get("drawing", ""),
+            **extra.get("header", {}),
             "url": extra.get("link") or r["url"],
             "language": extra.get("language") or r["language"],
             "title": extra.get("title") or words[:1].upper() + words[1:],

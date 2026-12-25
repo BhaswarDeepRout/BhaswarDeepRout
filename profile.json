@@ -50,17 +50,59 @@
     "aml-graph-detection": {
       "title": "AML Graph Detection",
       "summary": "Finds money laundering by the shape of the money flow, testing graph neural networks against strong gradient-boosted baselines.",
-      "drawing": "network"
+      "drawing": "network",
+      "header": {
+        "tools": [
+          "PyTorch Geometric",
+          "LightGBM"
+        ],
+        "steps": [
+          "Data audit",
+          "Baselines",
+          "Graph networks",
+          "Final test",
+          "Investigator view"
+        ],
+        "done": 3
+      }
     },
     "agent-injection-guard": {
       "title": "Agent Injection Guard",
       "summary": "Can one small model catch instructions hidden in what an AI agent reads, on attack benchmarks it never saw in training?",
-      "drawing": "hidden"
+      "drawing": "hidden",
+      "header": {
+        "tools": [
+          "PyTorch",
+          "Transformers"
+        ],
+        "steps": [
+          "Frozen test sets",
+          "15 detectors scored",
+          "Training data",
+          "Own detector",
+          "Final scores"
+        ],
+        "done": 3
+      }
     },
     "exploit-early-warning": {
       "title": "Exploit Early Warning",
       "summary": "On the day a security flaw is published, can a model rank its risk of attack better than CVSS and EPSS?",
-      "drawing": "ranking"
+      "drawing": "ranking",
+      "header": {
+        "tools": [
+          "PyTorch",
+          "LightGBM"
+        ],
+        "steps": [
+          "Dataset",
+          "Rules fixed",
+          "Compare models",
+          "Locked test",
+          "Live predictions"
+        ],
+        "done": 2
+      }
     },
     "LossRadar": {
       "role": "team",
@@ -77,7 +119,15 @@
     },
     "mlsurveillanceproj": {
       "title": "Conveyor Surveillance",
-      "summary": "Counts people in a conveyor zone with YOLOv8 and logs a violation when there are more than five."
+      "summary": "Counts people in a conveyor zone with YOLOv8 and logs a violation when there are more than five.",
+      "drawing": "zone",
+      "header": {
+        "tools": [
+          "YOLO",
+          "Flask",
+          "SQLite"
+        ]
+      }
     },
     "flutter_application_1": {
       "title": "Flutter Application 1",

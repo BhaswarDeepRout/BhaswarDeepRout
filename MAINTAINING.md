@@ -22,6 +22,11 @@ runs it every hour and commits only when something changed.
 - `drawing` of a repository in `profile.json`: the small picture on its large tile, one of `DRAWINGS` in `chart/draw.py`. A
   project that newly reaches the top three needs one of its own: a function like the others, 112 by 38, in simple shapes that
   show the project's idea, with one part in the accent colour. Keep the old ones; they show again if a project returns.
+- `header` of a repository in `profile.json`: the header that the project's own README shows. `tools` lists its two or three
+  main tools, `steps` the stages of its plan in short words, and `done` how many of them are finished. The next one shows as
+  the current step. Leave `steps` out for a project without a plan. A step is done only when the repository shows it: a
+  report, a results file, or its README saying so. The READMEs load the files `assets/readme-NAME-*.svg` from this
+  repository, so never rename a repository's files or remove its `header` while its README uses them.
 - `tiles` in `profile.json`: how many tiles to show at most. Beyond that the page links to the full list.
 - `chart/draw.py`: the look. `THEMES` and `COLOURS` are at the top. `chart/colours.json` remembers each project's colour.
 - `chart/github.py`: what is read from GitHub. `chart/lettering.py`: text set as outlines.

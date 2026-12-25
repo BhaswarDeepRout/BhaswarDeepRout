@@ -160,12 +160,13 @@ def network(ink, accent):
 def hidden(ink, accent):
     """Lines of text, with an instruction hidden in one of them."""
     out = []
-    for row, words in enumerate(((18, 30, 12, 26, 14), (26, 12, 34, 24), (14, 22, 38, 20), (30, 16, 24))):
+    for row, words in enumerate(((18, 30, 12, 26, 14), (26, 12, 34, 24), (14, 63, 20), (30, 16, 24))):
         x = 0
         for i, w in enumerate(words):
-            odd = row == 2 and i in (1, 2)
-            out.append(f'<rect x="{x}" y="{row * 10 + (1 if odd else 2)}" width="{w + (3 if row == 2 and i == 1 else 0)}" height="{6 if odd else 4}" '
-                       f'fill="{accent if odd else ink}"{"" if odd else " opacity=\".5\""}/>')
+            if (row, i) == (2, 1):
+                out.append(f'<rect x="{x}" y="21" width="{w}" height="6" fill="{accent}"/>')
+            else:
+                out.append(f'<rect x="{x}" y="{row * 10 + 2}" width="{w}" height="4" fill="{ink}" opacity=".5"/>')
             x += w + 3
     return out
 
@@ -180,7 +181,19 @@ def ranking(ink, accent):
     return out
 
 
-DRAWINGS = {"network": network, "hidden": hidden, "ranking": ranking}
+def zone(ink, accent):
+    """People around a conveyor belt, with the watched zone marked out."""
+    out = [f'<rect x="0" y="31" width="112" height="3" fill="{ink}" opacity=".5"/>']
+    out += [f'<circle cx="{x}" cy="36.5" r="1.5" fill="{ink}" opacity=".5"/>' for x in range(6, 112, 20)]
+    for x in (5, 38, 49, 60, 71, 101):
+        inside = 30 < x < 80
+        out.append(f'<g fill="{accent if inside else ink}"{"" if inside else " opacity=\".5\""}><circle cx="{x}" cy="10" r="3.4"/>'
+                   f'<path d="M{x - 4} 27V19a4 4 0 0 1 8 0V27Z"/></g>')
+    out.append(f'<rect x="28" y="1" width="53" height="28.5" fill="none" stroke="{accent}" stroke-width="1.8" stroke-dasharray="5 3"/>')
+    return out
+
+
+DRAWINGS = {"network": network, "hidden": hidden, "ranking": ranking, "zone": zone}
 HEIGHTS = {"large": (148, 112), "medium": (94, 74), "small": (54, 62)}  # wide page, phone
 
 
