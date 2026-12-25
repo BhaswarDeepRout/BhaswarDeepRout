@@ -7,9 +7,9 @@
   "readme": "Detecting money-laundering patterns in bank transaction networks with graph machine learning.",
   "language": "Python",
   "created": "2026-12-22T18:26:20Z",
-  "pushed": "2026-12-25T11:35:38Z",
-  "commits": 55,
-  "total": 55,
+  "pushed": "2026-12-25T11:55:15Z",
+  "commits": 58,
+  "total": 58,
   "dates": [
    "2026-12-23T06:23:53Z",
    "2026-12-23T06:37:21Z",
@@ -65,7 +65,10 @@
    "2026-12-25T11:25:42Z",
    "2026-12-25T11:32:56Z",
    "2026-12-25T11:32:56Z",
-   "2026-12-25T11:35:35Z"
+   "2026-12-25T11:35:35Z",
+   "2026-12-25T11:49:55Z",
+   "2026-12-25T11:49:56Z",
+   "2026-12-25T11:55:13Z"
   ]
  },
  {
