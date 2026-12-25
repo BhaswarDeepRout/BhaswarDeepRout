@@ -1,5 +1,23 @@
 [
  {
+  "name": "f1-race-investigator",
+  "url": "https://github.com/BhaswarDeepRout/f1-race-investigator",
+  "shared": false,
+  "description": "",
+  "readme": "An app for investigating past Formula 1 races: incidents, drivers, constructors and strategy. It is being built in the open, one milestone at a time. Small models only, all of them running in the visitor's browser.",
+  "language": "Python",
+  "created": "2026-12-25T16:27:00Z",
+  "pushed": "2026-12-25T18:31:05Z",
+  "commits": 4,
+  "total": 4,
+  "dates": [
+   "2026-12-25T17:51:09Z",
+   "2026-12-25T18:11:26Z",
+   "2026-12-25T18:14:12Z",
+   "2026-12-25T18:15:27Z"
+  ]
+ },
+ {
   "name": "agent-injection-guard",
   "url": "https://github.com/BhaswarDeepRout/agent-injection-guard",
   "shared": false,
@@ -7,9 +25,9 @@
   "readme": "AI agents read emails, web pages and tool results. An attacker can hide instructions in that text and hijack the agent (indirect prompt injection). Many small open detectors exist, but each does well on some attacks and badly on others.",
   "language": "Python",
   "created": "2026-12-24T12:55:10Z",
-  "pushed": "2026-12-25T13:31:22Z",
-  "commits": 17,
-  "total": 17,
+  "pushed": "2026-12-25T17:37:48Z",
+  "commits": 21,
+  "total": 21,
   "dates": [
    "2026-12-24T13:16:31Z",
    "2026-12-24T13:49:34Z",
@@ -27,7 +45,11 @@
    "2026-12-25T10:53:50Z",
    "2026-12-25T11:14:04Z",
    "2026-12-25T11:20:56Z",
-   "2026-12-25T13:31:02Z"
+   "2026-12-25T13:31:02Z",
+   "2026-12-25T13:57:47Z",
+   "2026-12-25T14:20:33Z",
+   "2026-12-25T17:06:09Z",
+   "2026-12-25T17:24:25Z"
   ]
  },
  {
