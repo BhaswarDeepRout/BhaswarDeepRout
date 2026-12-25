@@ -17,6 +17,10 @@ runs it every hour and commits only when something changed.
   example after a mistyped email.
 - `order` in `profile.json`: every project from most to least impressive. The first three get large tiles, the next three
   medium ones, the rest small ones. A repository that isn't listed takes the seventh place until it is ranked.
+- `skills` in `profile.json`: the tools line, most important first and at most nine. List only tools that the owner's own code
+  imports; check before adding one.
+- `drawing` of a repository in `profile.json`: the small picture on its large tile, one of `DRAWINGS` in `chart/draw.py`. A
+  project that newly reaches the top three needs one drawn for it.
 - `tiles` in `profile.json`: how many tiles to show at most. Beyond that the page links to the full list.
 - `chart/draw.py`: the look. `THEMES` and `COLOURS` are at the top. `chart/colours.json` remembers each project's colour.
 - `chart/github.py`: what is read from GitHub. `chart/lettering.py`: text set as outlines.
@@ -36,6 +40,8 @@ Say what it does; leave out results and status, which go stale. Don't claim work
 - Keep it compact: the owner wants a wide, short page, about one screen high. No long lists or stacks of cards.
 - Keep output identical between runs on the same data. No timestamps, no unseeded randomness.
 - Check both themes, and the narrow version for phones.
+- Motion stays small: the stripes fill in once, and one dot pulses on the project with the latest commit. Both stop for people
+  who ask for reduced motion.
 
 ## Run it
 

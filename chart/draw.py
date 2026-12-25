@@ -43,9 +43,30 @@ def assign(repos, saved):
     return colours
 
 
+MOTION = """<style>
+.fill{animation:fill 1.6s cubic-bezier(.3,.6,.2,1) backwards}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 3s ease-out infinite}
+@keyframes fill{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ring{0%{transform:scale(1);opacity:.8}60%,100%{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fill,.ring{animation:none}}
+</style>"""
+
+
+def dot(x, y, colour):
+    """Marks the latest commit, in the banner and on its project's tile."""
+    return (f'<circle class="ring" cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="none" stroke="{colour}" stroke-width="1.2"/>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.5" fill="{colour}"/>')
+
+
+def newest(repos):
+    """The project with my latest commit."""
+    dated = [(max(map(when, r["dates"])), r["name"]) for r in repos if r["dates"]]
+    return max(dated)[1] if dated else None
+
+
 def svg(w, h, title, body, text):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:g} {h:g}" width="{w:g}" height="{h:g}" role="img">'
-            f"<title>{escape(title)}</title>{text.defs()}{''.join(body)}</svg>\n")
+            f"<title>{escape(title)}</title>{MOTION if any("class=" in b for b in body) else ""}{text.defs()}{''.join(body)}</svg>\n")
 
 
 def banner(repos, colours, config, theme, narrow, zone):
@@ -77,17 +98,39 @@ def banner(repos, colours, config, theme, narrow, zone):
     if stripes:
         step = W / len(stripes)
         thin = min(1.5, step * 0.2)
+        body.append('<g class="fill">')
         for i, (_, name) in enumerate(stripes):
             wide = step - (thin if i < len(stripes) - 1 else 0)
             body.append(f'<rect x="{i * step:.2f}" y="{top}" width="{wide:.2f}" height="{tall}" fill="{colours[name]}"/>')
+        body.append("</g>")
         y = top + tall + 19
         body.append(text.put(day(stripes[0][0], zone), 0, y, "text", 12, c["soft"]))
-        body.append(text.put(day(stripes[-1][0], zone), W, y, "text", 12, c["soft"], "end"))
+        last = day(stripes[-1][0], zone) if narrow else f"Latest {day(stripes[-1][0], zone)}"
+        body.append(text.put(last, W, y, "text", 12, c["soft"], "end"))
+        body.append(dot(W - width(last, "text", 12) - 9, y - 4.2, c["ink"]))
         note = "One stripe per public commit" if narrow else (
             f"One stripe for each of my {f'last {most} ' if older else ''}public commits, in the colour of its project")
         body.append(text.put(note, W / 2, y, "text", 12, c["soft"], "middle"))
     else:
         y = top
+
+    # the tools line: edge to edge on a wide page, in centred rows on a phone
+    lines, size = [[]], 12.5 if narrow else 13.5
+    for tool in config["skills"]:
+        used = sum(width(t, "bold", size) + 18 for t in lines[-1])
+        if used + width(tool, "bold", size) > W:
+            lines.append([])
+        lines[-1].append(tool)
+    y += 6 if lines[0] else 0
+    for line in filter(None, lines):
+        y += 21 if narrow else 23
+        total = sum(width(t, "bold", size) for t in line)
+        space = (W - total) / (len(line) - 1) if len(line) > 1 else 0
+        space = space if space < 60 and not narrow else 18
+        x = (W - total - space * (len(line) - 1)) / 2
+        for t in line:
+            body.append(text.put(t, x, y, "bold", size, c["ink"]))
+            x += width(t, "bold", size) + space
     return svg(W, y + 6, f"{config['name']}. {config['headline']}", body, text)
 
 
@@ -101,10 +144,47 @@ def facts(repo):
     return first, repo["language"]
 
 
-HEIGHTS = {"large": (138, 96), "medium": (94, 74), "small": (54, 62)}  # wide page, phone
+# --- small drawings for the large tiles, each 112 by 38 -------------------------------------------------------------------
+
+def network(ink, accent):
+    """Accounts and payments, with one loop standing out."""
+    n = [(4, 10), (20, 32), (32, 6), (50, 20), (70, 4), (88, 17), (72, 34), (106, 5), (108, 33), (8, 34)]
+    plain = [(0, 1), (0, 2), (1, 2), (2, 3), (1, 3), (5, 7), (5, 8), (9, 1), (4, 7), (6, 8)]
+    out = [f'<path d="M{n[a][0]} {n[a][1]}L{n[b][0]} {n[b][1]}" stroke="{ink}" stroke-width="1" opacity=".5"/>' for a, b in plain]
+    loop = [3, 4, 5, 6]
+    out.append(f'<path d="M{"L".join(f"{n[i][0]} {n[i][1]}" for i in loop)}Z" fill="none" stroke="{accent}" stroke-width="2.4" stroke-linejoin="round"/>')
+    out += [f'<circle cx="{x}" cy="{y}" r="{4 if i in loop else 2.6}" fill="{accent if i in loop else ink}"/>' for i, (x, y) in enumerate(n)]
+    return out
 
 
-def tile(repo, colours, theme, narrow, column, columns, size):
+def hidden(ink, accent):
+    """Lines of text, with an instruction hidden in one of them."""
+    out = []
+    for row, words in enumerate(((18, 30, 12, 26, 14), (26, 12, 34, 24), (14, 22, 38, 20), (30, 16, 24))):
+        x = 0
+        for i, w in enumerate(words):
+            odd = row == 2 and i in (1, 2)
+            out.append(f'<rect x="{x}" y="{row * 10 + (1 if odd else 2)}" width="{w + (3 if row == 2 and i == 1 else 0)}" height="{6 if odd else 4}" '
+                       f'fill="{accent if odd else ink}"{"" if odd else " opacity=\".5\""}/>')
+            x += w + 3
+    return out
+
+
+def ranking(ink, accent):
+    """A ranked list, with one entry going from fourth place to first."""
+    out = [f'<rect x="0" y="0" width="86" height="6" fill="{accent}"/>']
+    out += [f'<rect x="0" y="{8 * i + 8}" width="{w}" height="6" fill="{ink}" opacity=".5"/>' for i, w in enumerate((70, 58))]
+    out.append(f'<rect x=".6" y="24.6" width="45" height="4.8" fill="none" stroke="{accent}" stroke-width="1.2" stroke-dasharray="3 2"/>')
+    out.append(f'<rect x="0" y="32" width="34" height="6" fill="{ink}" opacity=".5"/>')
+    out.append(f'<path d="M52 27H104V3H95M99 -1.5L94 3L99 7.5" fill="none" stroke="{accent}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>')
+    return out
+
+
+DRAWINGS = {"network": network, "hidden": hidden, "ranking": ranking}
+HEIGHTS = {"large": (148, 112), "medium": (94, 74), "small": (54, 62)}  # wide page, phone
+
+
+def tile(repo, colours, theme, narrow, column, columns, size, latest=False):
     """One project. Filled when I have public commits in it, outlined when I don't."""
     c, text, body = THEMES[theme], Lettering(), []
     slot = (NARROW if narrow else WIDE) / columns
@@ -122,19 +202,28 @@ def tile(repo, colours, theme, narrow, column, columns, size):
     pad = 9 if narrow else 13
     x, room = x + pad, w - 2 * pad
     first, second = facts(repo)
+    right = x + room
+    drawing = DRAWINGS.get(repo.get("drawing")) if size == "large" else None
+    accent = "#F6B21B" if ink == "#FFFFFF" else "#D8254B"
+    if latest:
+        body.append(dot(right - 4, 14 if narrow else 17, ink))
 
     if narrow:
         letter = {"large": 14.5, "medium": 12.5, "small": 11.5}[size]
         y = letter + 6
-        for t in wrap(repo["title"], "bold", letter, room, 3 if size == "large" else 2):
+        names = wrap(repo["title"], "bold", letter, room, 3 if size == "large" else 2)
+        for t in names:
             body.append(text.put(t, x, y, "bold", letter, ink))
             y += letter * 1.16
+        if drawing and len(names) < 3:
+            body.append(f'<g transform="translate({x:.1f} 52)scale(.8)">{"".join(drawing(ink, accent))}</g>')
         body.append(text.put(wrap(first, "text", 11, room, 1)[0], x, h - 9, "text", 11, soft))
         return svg(round(slot, 3), h + 1, repo["title"], body, text)
 
     font, letter, y = {"large": ("wide", 18, 30), "medium": ("bold", 15.5, 24), "small": ("bold", 14, 23)}[size]
-    letter = max(letter * 0.8, min(letter, letter * room / width(repo["title"], font, letter)))
-    body.append(text.put(wrap(repo["title"], font, letter, room, 1)[0], x, y, font, letter, ink))
+    space = room - (18 if latest else 0)
+    letter = max(letter * 0.8, min(letter, letter * space / width(repo["title"], font, letter)))
+    body.append(text.put(wrap(repo["title"], font, letter, space, 1)[0], x, y, font, letter, ink))
     if size != "small":
         most, small = (3, 13) if size == "large" else (2, 12.5)
         summary = repo["summary"]
@@ -144,6 +233,8 @@ def tile(repo, colours, theme, narrow, column, columns, size):
         for t in wrap(summary, "text", small, room, most):
             y += small * 1.32
             body.append(text.put(t, x, y, "text", small, ink))
+    if drawing:
+        body.append(f'<g transform="translate({right - 112:.1f} {h - 50})">{"".join(drawing(ink, accent))}</g>')
     strong = "bold" if size == "large" else "text"
     base = h - 13
     body.append(text.put(first, x, base, strong, 12.5, soft))

@@ -2,6 +2,17 @@
   "login": "BhaswarDeepRout",
   "name": "Bhaswar Deep Rout",
   "headline": "AI/ML developer working in deep learning, NLP and graph models, on problems from money laundering to AI security.",
+  "skills": [
+    "PyTorch",
+    "PyTorch Geometric",
+    "Transformers",
+    "scikit-learn",
+    "LightGBM",
+    "XGBoost",
+    "pandas",
+    "FastAPI",
+    "YOLO"
+  ],
   "timezone": "Asia/Kolkata",
   "commit_names": [
     "BhaswarDeepRout",
@@ -38,15 +49,18 @@
   "repos": {
     "aml-graph-detection": {
       "title": "AML Graph Detection",
-      "summary": "Finds money laundering by the shape of the money flow, testing graph neural networks against strong gradient-boosted baselines."
+      "summary": "Finds money laundering by the shape of the money flow, testing graph neural networks against strong gradient-boosted baselines.",
+      "drawing": "network"
     },
     "agent-injection-guard": {
       "title": "Agent Injection Guard",
-      "summary": "Can one small model catch instructions hidden in what an AI agent reads, on attack benchmarks it never saw in training?"
+      "summary": "Can one small model catch instructions hidden in what an AI agent reads, on attack benchmarks it never saw in training?",
+      "drawing": "hidden"
     },
     "exploit-early-warning": {
       "title": "Exploit Early Warning",
-      "summary": "On the day a security flaw is published, can a model rank its risk of attack better than CVSS and EPSS?"
+      "summary": "On the day a security flaw is published, can a model rank its risk of attack better than CVSS and EPSS?",
+      "drawing": "ranking"
     },
     "LossRadar": {
       "role": "team",

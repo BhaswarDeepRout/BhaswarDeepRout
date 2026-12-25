@@ -69,7 +69,8 @@ def picture(stem, alt, share):
 
 
 def page(repos, tiles, config, login):
-    out = [picture("banner", f"{config['name']}. {config['headline']}", "100%"), ""]
+    out = [picture("banner", f"{config['name']}. {config['headline']} Tools: {', '.join(config['skills'])}." if config["skills"]
+                   else f"{config['name']}. {config['headline']}", "100%"), ""]
     # No spaces between the tiles: they have to sit edge to edge to share a row.
     row = []
     for r, share in tiles:
@@ -85,7 +86,7 @@ def page(repos, tiles, config, login):
 
 
 def main():
-    config = {"order": [], "tiles": 15, "links": [], "commit_names": [], "also": [], "private": [], "repos": {}, "timezone": "UTC", "headline": ""}
+    config = {"order": [], "tiles": 15, "links": [], "commit_names": [], "also": [], "private": [], "skills": [], "repos": {}, "timezone": "UTC", "headline": ""}
     config |= json.loads((ROOT / "profile.json").read_text(encoding="utf-8"))
     login = os.environ.get("GITHUB_REPOSITORY_OWNER") or config["login"]
     config.setdefault("name", login)
@@ -106,6 +107,7 @@ def main():
             print(f"note: profile.json mentions {name}, which is not among the public repositories", file=sys.stderr)
 
     colours = draw.assign([*(r for r in ranked if r["url"]), *repos], json.loads(STATE.read_text()) if STATE.exists() else {})
+    latest = draw.newest(repos)
     files, tiles = {}, []
     for narrow in (False, True):
         for theme in draw.THEMES:
@@ -116,7 +118,7 @@ def main():
             for narrow in (False, True):
                 for theme in draw.THEMES:
                     name = f"tile-{slug(r['name'])}{'-narrow' if narrow else ''}-{theme}.svg"
-                    files[name] = draw.tile(r, colours, theme, narrow, i, columns, size)
+                    files[name] = draw.tile(r, colours, theme, narrow, i, columns, size, r["name"] == latest)
 
     ASSETS.mkdir(exist_ok=True)
     for old in ASSETS.glob("*.svg"):
