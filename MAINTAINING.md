@@ -7,9 +7,12 @@ runs it every hour and commits only when something changed.
 ## Where to change things
 
 - `profile.json`: name, headline, timezone, links, `order`, and per-repository `title`,
-  `summary`, `language`, `role` (`own`, `team`, `fork`) or `hide: true`. Most requests need only this file.
+  `summary`, `language`, `link`, `role` (`own`, `team`, `fork`) or `hide: true`. Most requests need only this file.
 - `private` in `profile.json`: work in private repositories, typed in by hand as `title`, `summary`, `commits` and
   `pull_requests`. It is never read from GitHub. Add or change an entry only when the owner asks, and never add details from a private repository.
+- `also` in `profile.json`: other people's repositories to include, as `owner/name`, where the owner has worked.
+- Commits are counted on every branch of a repository and, for a fork, of the original too. Read those branches, not just
+  `main`, before describing or ranking a project.
 - `commit_names` in `profile.json`: git author names to count when GitHub can't link a commit to the account, for
   example after a mistyped email.
 - `order` in `profile.json`: every project from most to least impressive. The first three get large tiles, the next three

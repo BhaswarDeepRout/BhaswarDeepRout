@@ -7,17 +7,21 @@
     "BhaswarDeepRout",
     "Bhaswar Deep Rout"
   ],
+  "also": [
+    "Mrinal444/skilloutcome"
+  ],
   "order": [
     "aml-graph-detection",
     "agent-injection-guard",
     "exploit-early-warning",
     "Wafer Data Analysis",
-    "LossRadar",
     "Explainable-Diabetes-Risk-Prediction",
-    "Odisha-Energy-Innovation",
+    "skilloutcome",
     "learnmate",
-    "mlsurveillanceproj",
+    "LossRadar",
     "dnsresolver",
+    "Odisha-Energy-Innovation",
+    "mlsurveillanceproj",
     "flutter_application_1",
     "f1-telemetry-go"
   ],
@@ -69,16 +73,23 @@
     "Explainable-Diabetes-Risk-Prediction": {
       "title": "Explainable Diabetes Risk",
       "role": "team",
-      "summary": "Explainable machine learning for early diabetes risk, on the Pima dataset."
+      "summary": "Deep learning and tree ensembles that explain diabetes risk, on 100,000 records.",
+      "link": "https://github.com/BhaswarDeepRout/Explainable-Diabetes-Risk-Prediction/tree/bhaswar"
     },
     "dnsresolver": {
       "title": "DNS Resolver",
       "role": "team",
       "language": "Java",
-      "summary": "Groundwork for a Windows DNS resolver in Java, with caching and encrypted lookups."
+      "summary": "A local DNS resolver in Java that caches answers and sends lookups over HTTPS.",
+      "link": "https://github.com/sidtr0/dnsresolver/tree/bhaswar"
     },
     "f1-telemetry-go": {
       "title": "F1 Telemetry Go"
+    },
+    "skilloutcome": {
+      "title": "SkillOutcome",
+      "role": "team",
+      "summary": "Predicts trainees' job placement and attrition, and finds their skill gaps. Smart India Hackathon, problem SIH26135."
     }
   }
 }

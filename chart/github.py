@@ -44,13 +44,6 @@ def pages(path, **params):
         page += 1
 
 
-def count(path, **params):
-    """How many items a list holds, read from its last page number."""
-    batch, link = get(path, per_page=1, **params)
-    last = re.search(r'[?&]page=(\d+)[^>]*>; rel="last"', link or "")
-    return int(last.group(1)) if last else len(batch or [])
-
-
 def first_paragraph(markdown):
     """The first plain sentence or two of a README, without headings, badges, tables or code."""
     text = re.sub(r"```.*?```|<!--.*?-->", "\n\n", markdown, flags=re.S)
@@ -73,49 +66,64 @@ def readme(full_name):
     return base64.b64decode(data["content"]).decode("utf-8", "replace")
 
 
-def own_commits(base, login, names):
-    """Commits by `login`, plus those signed with one of `names` that GitHub could not tie to any account.
+def history(sources, login, names):
+    """Commits on every branch of a repository and, for a fork, of the original: (the person's own, all of them).
 
-    That happens when git was set up with a mistyped or unregistered email. Only the latest 500 commits are searched.
+    Each commit counts once, however many branches hold it. One counts as the person's own when GitHub links it to
+    `login`, or when GitHub links it to nobody and it is signed with one of `names`. The second case happens when git was
+    set up with a mistyped email.
     """
-    mine = {c["sha"]: c for c in pages(f"{base}/commits", author=login)}
-    for page in range(1, 6 if names else 1):
-        batch, _ = get(f"{base}/commits", per_page=100, page=page)
-        for c in batch or []:
-            if not c["author"] and c["commit"]["author"]["name"] in names:
-                mine[c["sha"]] = c
-        if len(batch or []) < 100:
-            break
-    return sorted(mine.values(), key=lambda c: c["commit"]["author"]["date"], reverse=True)
+    seen, mine, budget = set(), {}, 60  # at most 60 pages, so that a fork of a huge project stays cheap
+    for full_name in sources:
+        info, _ = get(f"/repos/{full_name}")
+        if not info:
+            continue
+        branches = [b["name"] for b in get(f"/repos/{full_name}/branches", per_page=100)[0] or []]
+        branches.sort(key=lambda b: (b != info["default_branch"], b))
+        for branch in branches:
+            page = 1
+            while budget:
+                budget -= 1
+                batch = get(f"/repos/{full_name}/commits", sha=branch, per_page=100, page=page)[0] or []
+                fresh = [c for c in batch if c["sha"] not in seen]
+                for c in fresh:
+                    seen.add(c["sha"])
+                    if (c["author"] or {}).get("login", "").lower() == login.lower() or (
+                            not c["author"] and c["commit"]["author"]["name"] in names):
+                        mine[c["sha"]] = c
+                if len(batch) < 100 or not fresh:
+                    break
+                page += 1
+    return list(mine.values()), len(seen)
 
 
-def load(login, names=()):
-    """What GitHub says about every public repository of `login`, with that person's own commits in each."""
+def load(login, names=(), also=()):
+    """What GitHub says about every public repository of `login`, and about the `also` ones that belong to others."""
+    found = pages(f"/users/{login}/repos", type="owner", sort="pushed")
+    if not found:
+        raise SystemExit(f"GitHub returned no public repositories for {login}; leaving the page as it is.")
+    found += [r for r in (get(f"/repos/{full_name}")[0] for full_name in also) if r]
     repos = []
-    for r in pages(f"/users/{login}/repos", type="owner", sort="pushed"):
+    for r in found:
         if r["name"].lower() == login.lower() or r["private"]:
             continue
         base = f"/repos/{r['full_name']}"
-        mine = own_commits(base, login, names)
+        parent = ((get(base)[0] or {}).get("parent") or {}).get("full_name") if r["fork"] else None
+        mine, total = history([n for n in (r["full_name"], parent) if n], login, names)
         languages = get(f"{base}/languages")[0] or {}
-        subjects = [c["commit"]["message"].strip().split("\n")[0] for c in mine]
         repos.append({
             "name": r["name"],
             "url": r["html_url"],
-            "fork": r["fork"],
+            "shared": r["fork"] or r["owner"]["login"].lower() != login.lower(),
             "description": r["description"] or "",
             "readme": first_paragraph(readme(r["full_name"])),
             "language": r["language"] or next(iter(languages), ""),
-            "languages": languages,
             "created": r["created_at"],
             "pushed": r["pushed_at"] or r["created_at"],
             "commits": len(mine),
-            "total": count(f"{base}/commits") if r["fork"] else len(mine),
-            "dates": [c["commit"]["author"]["date"] for c in mine],
-            "latest": next((s for s in subjects if not s.startswith("Merge ")), ""),
+            "total": total,
+            "dates": sorted(c["commit"]["author"]["date"] for c in mine),
         })
-    if not repos:
-        raise SystemExit(f"GitHub returned no public repositories for {login}; leaving the page as it is.")
     return repos
 
 
@@ -126,11 +134,12 @@ def describe(repos, config):
         extra = config["repos"].get(r["name"], {})
         if extra.get("hide"):
             continue
-        role = extra.get("role") or ("own" if not r["fork"] else "team" if r["commits"] else "fork")
+        role = extra.get("role") or ("own" if not r["shared"] else "team" if r["commits"] else "fork")
         words = re.sub(r"[-_]+", " ", r["name"]).strip()
         out.append({
             **r,
             "role": role,
+            "url": extra.get("link") or r["url"],
             "language": extra.get("language") or r["language"],
             "title": extra.get("title") or words[:1].upper() + words[1:],
             "summary": extra.get("summary") or r["description"] or (r["readme"] if role != "fork" else ""),

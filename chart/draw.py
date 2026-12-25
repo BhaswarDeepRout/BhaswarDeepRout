@@ -71,7 +71,9 @@ def banner(repos, colours, config, theme, narrow, zone):
             y += 18
         top, tall = 78, 64
 
-    stripes = sorted((when(d), r["name"]) for r in repos for d in r["dates"])[-(60 if narrow else 141):]
+    stripes = sorted((when(d), r["name"]) for r in repos for d in r["dates"])
+    most = 80 if narrow else 280
+    older, stripes = len(stripes) > most, stripes[-most:]
     if stripes:
         step = W / len(stripes)
         thin = min(1.5, step * 0.2)
@@ -81,7 +83,8 @@ def banner(repos, colours, config, theme, narrow, zone):
         y = top + tall + 19
         body.append(text.put(day(stripes[0][0], zone), 0, y, "text", 12, c["soft"]))
         body.append(text.put(day(stripes[-1][0], zone), W, y, "text", 12, c["soft"], "end"))
-        note = "One stripe per public commit" if narrow else "One stripe for each of my public commits, in the colour of its project"
+        note = "One stripe per public commit" if narrow else (
+            f"One stripe for each of my {f'last {most} ' if older else ''}public commits, in the colour of its project")
         body.append(text.put(note, W / 2, y, "text", 12, c["soft"], "middle"))
     else:
         y = top
