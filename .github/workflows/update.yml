@@ -2,7 +2,7 @@ name: Redraw the page
 
 on:
   schedule:
-    - cron: "23 * * * *" # every hour; GitHub may start it some minutes late
+    - cron: "7,22,37,52 * * * *" # every 15 minutes; GitHub starts some late and skips others when it is busy
   workflow_dispatch: # the "Run workflow" button in the Actions tab
   push:
     branches: [main]

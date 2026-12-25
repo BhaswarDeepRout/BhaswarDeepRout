@@ -2,7 +2,7 @@
 
 This repository is a GitHub profile page. `chart/build.py` reads the owner's public repositories, draws a wide banner
 and a tile for each project, and writes `assets/*.svg` and the marked block in `README.md`. A GitHub Actions workflow
-runs it every hour and commits only when something changed.
+tries to run it every 15 minutes and commits only when something changed.
 
 ## Where to change things
 
@@ -59,7 +59,7 @@ Set `GITHUB_TOKEN` if GitHub's limit for anonymous requests gets in the way.
 
 ## Reviewing the page
 
-Done when the owner asks, or by a scheduled review. The hourly run adds repositories and refreshes numbers; the review
+Done when the owner asks, or by a scheduled review. The automatic run adds repositories and refreshes numbers; the review
 decides whether the page still describes the person's work.
 
 1. Compare `chart/repos.json` with `profile.json`. New repositories have no entry. Read their READMEs, and reread those
