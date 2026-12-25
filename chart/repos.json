@@ -1,5 +1,31 @@
 [
  {
+  "name": "agent-injection-guard",
+  "url": "https://github.com/BhaswarDeepRout/agent-injection-guard",
+  "fork": false,
+  "description": "",
+  "readme": "AI agents read emails, web pages and tool results. An attacker can hide instructions in that text and hijack the agent (indirect prompt injection). Many small open detectors exist, but each does well on some attacks and badly on others.",
+  "language": "Python",
+  "languages": {
+   "Python": 271550,
+   "Jupyter Notebook": 49055
+  },
+  "created": "2026-12-24T12:55:10Z",
+  "pushed": "2026-12-24T23:13:03Z",
+  "commits": 7,
+  "total": 7,
+  "dates": [
+   "2026-12-24T23:13:01Z",
+   "2026-12-24T21:27:35Z",
+   "2026-12-24T16:21:47Z",
+   "2026-12-24T16:01:06Z",
+   "2026-12-24T15:13:53Z",
+   "2026-12-24T13:49:34Z",
+   "2026-12-24T13:16:31Z"
+  ],
+  "latest": "Match harmless text to the attacks, build the full training set, prepare training"
+ },
+ {
   "name": "aml-graph-detection",
   "url": "https://github.com/BhaswarDeepRout/aml-graph-detection",
   "fork": false,
@@ -7,14 +33,19 @@
   "readme": "Detecting money-laundering patterns in bank transaction networks with graph machine learning.",
   "language": "Python",
   "languages": {
-   "Python": 171252,
-   "Jupyter Notebook": 22999
+   "Python": 238241,
+   "Jupyter Notebook": 23574
   },
   "created": "2026-12-22T18:26:20Z",
-  "pushed": "2026-12-24T21:01:05Z",
-  "commits": 36,
-  "total": 36,
+  "pushed": "2026-12-24T22:43:59Z",
+  "commits": 41,
+  "total": 41,
   "dates": [
+   "2026-12-24T22:43:56Z",
+   "2026-12-24T22:43:56Z",
+   "2026-12-24T21:32:34Z",
+   "2026-12-24T21:32:34Z",
+   "2026-12-24T21:03:46Z",
    "2026-12-24T20:30:28Z",
    "2026-12-24T20:28:25Z",
    "2026-12-24T15:58:30Z",
@@ -52,7 +83,7 @@
    "2026-12-23T06:37:21Z",
    "2026-12-23T06:23:53Z"
   ],
-  "latest": "Show the blend result: the final model stays LightGBM + graph"
+  "latest": "Rehearse the test on 7-8 September and fix the F1 thresholds"
  },
  {
   "name": "exploit-early-warning",
@@ -62,43 +93,22 @@
   "readme": "Companies cannot patch every security flaw (CVE), and only a few are ever attacked.",
   "language": "Python",
   "languages": {
-   "Python": 103090
+   "Python": 140290
   },
   "created": "2026-12-24T18:10:30Z",
-  "pushed": "2026-12-24T20:29:33Z",
-  "commits": 4,
-  "total": 4,
+  "pushed": "2026-12-24T22:13:15Z",
+  "commits": 7,
+  "total": 7,
   "dates": [
+   "2026-12-24T22:13:11Z",
+   "2026-12-24T22:07:35Z",
+   "2026-12-24T21:50:20Z",
    "2026-12-24T20:29:29Z",
    "2026-12-24T20:13:35Z",
    "2026-12-24T20:01:04Z",
    "2026-12-24T18:24:43Z"
   ],
-  "latest": "Add the rolling checks and freeze the vendor names before any run"
- },
- {
-  "name": "agent-injection-guard",
-  "url": "https://github.com/BhaswarDeepRout/agent-injection-guard",
-  "fork": false,
-  "description": "",
-  "readme": "AI agents read emails, web pages and tool results. An attacker can hide instructions in that text and hijack the agent (indirect prompt injection). Many small open detectors exist, but each does well on some attacks and badly on others.",
-  "language": "Python",
-  "languages": {
-   "Python": 174374,
-   "Jupyter Notebook": 13960
-  },
-  "created": "2026-12-24T12:55:10Z",
-  "pushed": "2026-12-24T16:21:50Z",
-  "commits": 5,
-  "total": 5,
-  "dates": [
-   "2026-12-24T16:21:47Z",
-   "2026-12-24T16:01:06Z",
-   "2026-12-24T15:13:53Z",
-   "2026-12-24T13:49:34Z",
-   "2026-12-24T13:16:31Z"
-  ],
-  "latest": "Drop attacks that stopped being attacks, and reject bad scores"
+  "latest": "Add the neural rankings and their leak tests before any training"
  },
  {
   "name": "LossRadar",
