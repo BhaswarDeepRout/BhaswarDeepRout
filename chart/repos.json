@@ -1,5 +1,30 @@
 [
  {
+  "name": "target-leakage-agent",
+  "url": "https://github.com/BhaswarDeepRout/target-leakage-agent",
+  "shared": false,
+  "description": "Asks whether a small language model can learn to investigate a table and find the columns that leak the answer.",
+  "readme": "Target leakage is when a column in the training data gives away the answer because it was only filled in after the outcome, such as recovery_fee when predicting loan default. The model looks excellent in testing and fails in real use.",
+  "language": "Python",
+  "created": "2026-12-26T12:38:51Z",
+  "pushed": "2026-12-26T20:58:21Z",
+  "commits": 11,
+  "total": 11,
+  "dates": [
+   "2026-12-26T12:48:29Z",
+   "2026-12-26T12:51:16Z",
+   "2026-12-26T13:23:03Z",
+   "2026-12-26T13:44:55Z",
+   "2026-12-26T13:51:37Z",
+   "2026-12-26T13:55:13Z",
+   "2026-12-26T13:58:31Z",
+   "2026-12-26T16:04:59Z",
+   "2026-12-26T16:28:05Z",
+   "2026-12-26T18:11:18Z",
+   "2026-12-26T20:58:19Z"
+  ]
+ },
+ {
   "name": "f1-race-investigator",
   "url": "https://github.com/BhaswarDeepRout/f1-race-investigator",
   "shared": false,
@@ -28,30 +53,6 @@
    "2026-12-26T14:04:24Z",
    "2026-12-26T16:07:05Z",
    "2026-12-26T20:54:59Z"
-  ]
- },
- {
-  "name": "target-leakage-agent",
-  "url": "https://github.com/BhaswarDeepRout/target-leakage-agent",
-  "shared": false,
-  "description": "Asks whether a small language model can learn to investigate a table and find the columns that leak the answer.",
-  "readme": "Target leakage is when a column in the training data gives away the answer because it was only filled in after the outcome, such as recovery_fee when predicting loan default. The model looks excellent in testing and fails in real use.",
-  "language": "Python",
-  "created": "2026-12-26T12:38:51Z",
-  "pushed": "2026-12-26T20:27:48Z",
-  "commits": 10,
-  "total": 10,
-  "dates": [
-   "2026-12-26T12:48:29Z",
-   "2026-12-26T12:51:16Z",
-   "2026-12-26T13:23:03Z",
-   "2026-12-26T13:44:55Z",
-   "2026-12-26T13:51:37Z",
-   "2026-12-26T13:55:13Z",
-   "2026-12-26T13:58:31Z",
-   "2026-12-26T16:04:59Z",
-   "2026-12-26T16:28:05Z",
-   "2026-12-26T18:11:18Z"
   ]
  },
  {
