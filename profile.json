@@ -24,9 +24,11 @@
   "order": [
     "aml-graph-detection",
     "agent-injection-guard",
+    "f1-race-investigator",
     "exploit-early-warning",
     "Wafer Data Analysis",
     "Explainable-Diabetes-Risk-Prediction",
+    "target-leakage-agent",
     "skilloutcome",
     "learnmate",
     "LossRadar",
@@ -82,12 +84,12 @@
           "Own detector",
           "Final scores"
         ],
-        "done": 3
+        "done": 5
       }
     },
     "exploit-early-warning": {
       "title": "Exploit Early Warning",
-      "summary": "On the day a security flaw is published, can a model rank its risk of attack better than CVSS and EPSS?",
+      "summary": "Ranks security flaws by risk of attack on the day they are published. Compared with CVSS and EPSS.",
       "drawing": "ranking",
       "header": {
         "tools": [
@@ -105,6 +107,45 @@
         "done": 3
       }
     },
+    "f1-race-investigator": {
+      "title": "F1 Race Investigator",
+      "summary": "Investigates past Formula 1 races, from steward decisions to race replays. Trains its own small network on telemetry.",
+      "drawing": "circuit",
+      "header": {
+        "tools": [
+          "PyTorch",
+          "scikit-learn",
+          "React"
+        ],
+        "steps": [
+          "Incident data",
+          "Telemetry test",
+          "Driver fingerprint",
+          "App features",
+          "Locked test"
+        ],
+        "done": 3
+      }
+    },
+    "target-leakage-agent": {
+      "title": "Target Leakage Agent",
+      "summary": "Can a small language model learn to find columns that leak the answer?",
+      "drawing": "leak",
+      "header": {
+        "tools": [
+          "Python",
+          "pandas"
+        ],
+        "steps": [
+          "Rules and tables",
+          "Build cases",
+          "Score rivals",
+          "Train the agent",
+          "Locked tests"
+        ],
+        "done": 1
+      }
+    },
     "LossRadar": {
       "role": "team",
       "summary": "Estimates and forecasts electricity losses for 1,300 feeders. Odisha Energy Innovation Hackathon 2027, problem 03."
@@ -116,7 +157,8 @@
     },
     "learnmate": {
       "title": "LearnMate AI",
-      "summary": "Learning and assessment platform for the SSC JE Civil Engineering exam."
+      "summary": "Learning and assessment platform for the SSC JE Civil Engineering exam.",
+      "link": "https://github.com/jagrati-s12/learnmate/tree/testing"
     },
     "mlsurveillanceproj": {
       "title": "Conveyor Surveillance",

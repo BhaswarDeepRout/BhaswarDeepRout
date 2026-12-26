@@ -193,7 +193,25 @@ def zone(ink, accent):
     return out
 
 
-DRAWINGS = {"network": network, "hidden": hidden, "ranking": ranking, "zone": zone}
+def circuit(ink, accent):
+    """A race track, with one corner under investigation and two cars in it."""
+    out = [f'<path d="M80 3H62C57 3 55 5 53 9L50 15C48 20 42 20 40 15L37 8C35 3 31 2 26 5L9 15C2 19 2 27 7 31C10 34 13 35 18 35H64C70 35 73 34 77 31L88 23" '
+           f'fill="none" stroke="{ink}" stroke-width="3" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/>']
+    out.append(f'<path d="M80 3H97C107 3 111 11 106 16C102 20 95 18 88 23" fill="none" stroke="{accent}" stroke-width="4" stroke-linecap="round"/>')
+    out += [f'<circle cx="{x}" cy="{y}" r="3.8" fill="{ink}"/>' for x, y in ((91, 3), (104, 5.4))]
+    return out
+
+
+def leak(ink, accent):
+    """A table, with one column dripping."""
+    out = [f'<rect x="{16 * col}" y="{8 * row}" width="13" height="5" fill="{ink}" opacity="{1 if row == 0 else .5}"/>'
+           for col in range(7) for row in range(4) if col != 4]
+    out.append(f'<rect x="64" y="0" width="13" height="29" fill="{accent}"/>')
+    out.append(f'<path d="M70.5 30.5C72.5 33.5 73.5 34.4 73.5 35.6A3 3 0 0 1 67.5 35.6C67.5 34.4 68.5 33.5 70.5 30.5Z" fill="{accent}"/>')
+    return out
+
+
+DRAWINGS = {"network": network, "hidden": hidden, "ranking": ranking, "zone": zone, "circuit": circuit, "leak": leak}
 HEIGHTS = {"large": (148, 112), "medium": (94, 74), "small": (54, 62)}  # wide page, phone
 
 
