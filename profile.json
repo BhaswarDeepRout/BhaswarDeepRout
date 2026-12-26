@@ -27,8 +27,8 @@
     "f1-race-investigator",
     "exploit-early-warning",
     "Wafer Data Analysis",
-    "Explainable-Diabetes-Risk-Prediction",
     "target-leakage-agent",
+    "Explainable-Diabetes-Risk-Prediction",
     "skilloutcome",
     "learnmate",
     "LossRadar",
@@ -133,8 +133,9 @@
       "drawing": "leak",
       "header": {
         "tools": [
-          "Python",
-          "pandas"
+          "pandas",
+          "LightGBM",
+          "llama.cpp"
         ],
         "steps": [
           "Rules and tables",
@@ -143,7 +144,7 @@
           "Train the agent",
           "Locked tests"
         ],
-        "done": 1
+        "done": 3
       }
     },
     "LossRadar": {
