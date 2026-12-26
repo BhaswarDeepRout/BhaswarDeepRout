@@ -1,5 +1,25 @@
 [
  {
+  "name": "target-leakage-agent",
+  "url": "https://github.com/BhaswarDeepRout/target-leakage-agent",
+  "shared": false,
+  "description": "Asks whether a small language model can learn to investigate a table and find the columns that leak the answer.",
+  "readme": "Target leakage is when a column in the training data gives away the answer because it was only filled in after the outcome, such as recovery_fee when predicting loan default. The model looks excellent in testing and fails in real use.",
+  "language": "Python",
+  "created": "2026-12-26T12:38:51Z",
+  "pushed": "2026-12-26T13:55:16Z",
+  "commits": 6,
+  "total": 6,
+  "dates": [
+   "2026-12-26T12:48:29Z",
+   "2026-12-26T12:51:16Z",
+   "2026-12-26T13:23:03Z",
+   "2026-12-26T13:44:55Z",
+   "2026-12-26T13:51:37Z",
+   "2026-12-26T13:55:13Z"
+  ]
+ },
+ {
   "name": "f1-race-investigator",
   "url": "https://github.com/BhaswarDeepRout/f1-race-investigator",
   "shared": false,
@@ -7,9 +27,9 @@
   "readme": "An app for investigating past Formula 1 races: incidents, drivers, constructors and strategy. It is being built in the open, one milestone at a time. Small models only, all of them running in the visitor's browser.",
   "language": "Python",
   "created": "2026-12-25T16:27:00Z",
-  "pushed": "2026-12-26T02:21:09Z",
-  "commits": 7,
-  "total": 7,
+  "pushed": "2026-12-26T13:51:09Z",
+  "commits": 14,
+  "total": 14,
   "dates": [
    "2026-12-25T17:51:09Z",
    "2026-12-25T18:11:26Z",
@@ -17,7 +37,14 @@
    "2026-12-25T18:15:27Z",
    "2026-12-25T18:31:28Z",
    "2026-12-25T18:55:47Z",
-   "2026-12-26T02:20:49Z"
+   "2026-12-26T02:20:49Z",
+   "2026-12-26T02:41:30Z",
+   "2026-12-26T11:14:05Z",
+   "2026-12-26T11:27:48Z",
+   "2026-12-26T12:36:44Z",
+   "2026-12-26T12:44:15Z",
+   "2026-12-26T13:38:50Z",
+   "2026-12-26T13:50:55Z"
   ]
  },
  {
