@@ -7,9 +7,9 @@
   "readme": "An app for investigating past Formula 1 races: incidents, drivers, constructors and strategy. It is being built in the open, one milestone at a time. Small models only, all of them running in the visitor's browser.",
   "language": "Python",
   "created": "2026-12-25T16:27:00Z",
-  "pushed": "2026-12-26T20:59:56Z",
-  "commits": 18,
-  "total": 18,
+  "pushed": "2026-12-26T23:29:59Z",
+  "commits": 30,
+  "total": 30,
   "dates": [
    "2026-12-25T17:51:09Z",
    "2026-12-25T18:11:26Z",
@@ -28,7 +28,19 @@
    "2026-12-26T14:04:24Z",
    "2026-12-26T16:07:05Z",
    "2026-12-26T20:54:59Z",
-   "2026-12-26T20:58:19Z"
+   "2026-12-26T20:58:19Z",
+   "2026-12-26T21:09:36Z",
+   "2026-12-26T21:14:00Z",
+   "2026-12-26T21:26:13Z",
+   "2026-12-26T21:27:05Z",
+   "2026-12-26T21:38:19Z",
+   "2026-12-26T21:50:18Z",
+   "2026-12-26T22:12:59Z",
+   "2026-12-26T22:33:24Z",
+   "2026-12-26T22:36:48Z",
+   "2026-12-26T23:06:22Z",
+   "2026-12-26T23:12:40Z",
+   "2026-12-26T23:29:52Z"
   ]
  },
  {
