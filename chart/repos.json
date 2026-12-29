@@ -7,9 +7,9 @@
   "readme": "Target leakage is when a column in the training data gives away the answer because it was only filled in after the outcome, such as recovery_fee when predicting loan default. The model looks excellent in testing and fails in real use.",
   "language": "Python",
   "created": "2026-12-26T12:38:51Z",
-  "pushed": "2026-12-29T14:54:33Z",
-  "commits": 25,
-  "total": 25,
+  "pushed": "2026-12-29T18:15:20Z",
+  "commits": 29,
+  "total": 29,
   "dates": [
    "2026-12-26T12:48:29Z",
    "2026-12-26T12:51:16Z",
@@ -35,7 +35,11 @@
    "2026-12-27T14:44:33Z",
    "2026-12-27T20:30:41Z",
    "2026-12-27T21:54:50Z",
-   "2026-12-28T00:00:42Z"
+   "2026-12-28T00:00:42Z",
+   "2026-12-29T14:56:46Z",
+   "2026-12-29T16:12:25Z",
+   "2026-12-29T16:12:25Z",
+   "2026-12-29T18:13:00Z"
   ]
  },
  {
@@ -46,9 +50,9 @@
   "readme": "An app for investigating past Formula 1 races: incidents, drivers, constructors and strategy. It is being built in the open, one milestone at a time. Small models only, all of them running in the visitor's browser.",
   "language": "Python",
   "created": "2026-12-25T16:27:00Z",
-  "pushed": "2026-12-29T14:52:13Z",
-  "commits": 80,
-  "total": 80,
+  "pushed": "2026-12-29T17:51:09Z",
+  "commits": 94,
+  "total": 94,
   "dates": [
    "2026-12-25T17:51:09Z",
    "2026-12-25T18:11:26Z",
@@ -129,7 +133,21 @@
    "2026-12-27T18:46:32Z",
    "2026-12-27T18:49:41Z",
    "2026-12-27T19:33:52Z",
-   "2026-12-28T00:13:58Z"
+   "2026-12-28T00:13:58Z",
+   "2026-12-29T14:53:40Z",
+   "2026-12-29T15:03:34Z",
+   "2026-12-29T15:17:12Z",
+   "2026-12-29T15:17:26Z",
+   "2026-12-29T15:50:57Z",
+   "2026-12-29T15:58:26Z",
+   "2026-12-29T15:59:49Z",
+   "2026-12-29T16:28:15Z",
+   "2026-12-29T16:43:46Z",
+   "2026-12-29T16:53:54Z",
+   "2026-12-29T17:05:03Z",
+   "2026-12-29T17:26:34Z",
+   "2026-12-29T17:36:13Z",
+   "2026-12-29T17:50:57Z"
   ]
  },
  {
