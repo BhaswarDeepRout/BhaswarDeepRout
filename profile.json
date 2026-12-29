@@ -23,8 +23,8 @@
   ],
   "order": [
     "aml-graph-detection",
-    "agent-injection-guard",
     "f1-race-investigator",
+    "agent-injection-guard",
     "exploit-early-warning",
     "Wafer Data Analysis",
     "target-leakage-agent",
@@ -124,7 +124,7 @@
           "App features",
           "Locked test"
         ],
-        "done": 3
+        "done": 4
       }
     },
     "target-leakage-agent": {
